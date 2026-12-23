@@ -11,9 +11,9 @@
     7
   ],
   "source_files": {
-    "train": "datasets/raw_cmdd/IMCS-CMDD_train.json",
-    "official_dev": "datasets/raw_cmdd/IMCS-CMDD_test.json",
-    "internal_val_source": "datasets/raw_cmdd/IMCS-CMDD_dev.json"
+    "train": "datasets/raw_cmdd/CMDD_train.json",
+    "official_dev": "datasets/raw_cmdd/CMDD_test.json",
+    "internal_val_source": "datasets/raw_cmdd/CMDD_dev.json"
   },
   "source_sha256": {
     "train": "7e31bae6ee626e85d2ac61f75e1df72f4865688d8ba26c9b3fea385dc15bbb1e",

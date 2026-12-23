@@ -88,11 +88,11 @@ Python 3.10, then `pip install -r requirements.txt`.
      the deduplicated train split (seed 42).
    - **CMDD** (second corpus): raw dumps in `datasets/raw_cmdd/`, converted by
      `python datasets/raw_cmdd/convert_cmdd_to_v2_format.py`; the resulting
-     `IMCS-CMDD_{train,dev,test}.json` and 160-term `mappings.json` layout is
+     `CMDD_{train,dev,test}.json` and 160-term `mappings.json` layout is
      included. Official dev/test serve as internal validation/final evaluation.
 
    Sanity check: `python datasets/verify_stats.py` (IMCS-V2) and
-   `DATASET_PREFIX=IMCS-CMDD DATA_DIR_RAW=datasets/raw_cmdd python datasets/verify_stats.py` (CMDD).
+   `DATASET_PREFIX=CMDD_ DATA_DIR_RAW=datasets/raw_cmdd python datasets/verify_stats.py` (CMDD).
 
 ## Quick start
 

@@ -142,9 +142,9 @@ def build_imcs_v2(raw_dir, out_dir):
 
 def build_cmdd(raw_dir, out_dir):
     sources = {
-        "train": raw_dir / "IMCS-CMDD_train.json",
-        "validation": raw_dir / "IMCS-CMDD_dev.json",
-        "test": raw_dir / "IMCS-CMDD_test.json",
+        "train": raw_dir / "CMDD_train.json",
+        "validation": raw_dir / "CMDD_dev.json",
+        "test": raw_dir / "CMDD_test.json",
     }
     symptoms = list(read_json(raw_dir / "mappings.json")[0].keys())
     allowed = set(symptoms)
@@ -193,7 +193,7 @@ def build_cmdd(raw_dir, out_dir):
         for record in records.values():
             if cmdd_gold_from_turns(record, allowed) != cmdd_gold_from_implicit(record, allowed):
                 mismatch_total += 1
-        summary["split_counts"][split] = write_jsonl(out_dir, split, records, target, symptoms, "IMCS-CMDD")
+        summary["split_counts"][split] = write_jsonl(out_dir, split, records, target, symptoms, "CMDD")
         summary["files"][split] = file_stat(out_dir / f"{split}.jsonl")
     summary["recomputed_vs_implicit_mismatch_dialogues"] = mismatch_total
     return summary

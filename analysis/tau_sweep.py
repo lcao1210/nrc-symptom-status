@@ -128,7 +128,7 @@ def main():
     report["v2"] = sweep(v2, labels, norms)
     # ---- CMDD ----
     norms_c = read_json(REPO / "datasets" / "raw_cmdd" / "mappings.json")[0]
-    labels_c = read_json(REPO / "datasets" / "raw_cmdd" / "IMCS-CMDD_test.json")
+    labels_c = read_json(REPO / "datasets" / "raw_cmdd" / "CMDD_test.json")
     cache_c = CMDD_RUN / "ablation" / "cache"
     cm = {}
     for seed in SEEDS:

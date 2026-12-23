@@ -219,8 +219,8 @@ def main():
     norms = read_json(MAPPINGS)[0]
     raw = MAPPINGS.parent
     labels = {
-        "internal_val": read_json(raw / "IMCS-CMDD_dev.json"),
-        "official_dev": read_json(raw / "IMCS-CMDD_test.json"),
+        "internal_val": read_json(raw / "CMDD_dev.json"),
+        "official_dev": read_json(raw / "CMDD_test.json"),
     }
     cache_dir = RUN / "ablation" / "cache"
     report = {"grid": GRID, "per_seed": {}}

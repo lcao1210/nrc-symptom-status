@@ -76,11 +76,11 @@ NRC解码器替换了"检出即保留"的常规规则：对每个片段，最优
      内部验证集是从去重后训练集按对话切出的15%（种子42）。
    - **CMDD**（第二语料）：`datasets/raw_cmdd/`放原始导出，运行
      `python datasets/raw_cmdd/convert_cmdd_to_v2_format.py`转换；目标格式
-     `IMCS-CMDD_{train,dev,test}.json`与160项`mappings.json`已提供。
+     `CMDD_{train,dev,test}.json`与160项`mappings.json`已提供。
      官方dev/test分别作内部验证与最终评测。
 
    自检：`python datasets/verify_stats.py`（IMCS-V2）；
-   `DATASET_PREFIX=IMCS-CMDD DATA_DIR_RAW=datasets/raw_cmdd python datasets/verify_stats.py`（CMDD）。
+   `DATASET_PREFIX=CMDD_ DATA_DIR_RAW=datasets/raw_cmdd python datasets/verify_stats.py`（CMDD）。
 
 ## 快速开始
 

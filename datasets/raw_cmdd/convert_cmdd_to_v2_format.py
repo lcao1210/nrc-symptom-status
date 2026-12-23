@@ -1,7 +1,7 @@
 """把CMDD发布包转换为IMCS-V2文件格式。
 
 原始数据以 ../CMDD.zip为准，解压出的CMDD文件夹不必保留。
-输出与本脚本同目录的IMCS-CMDD_{train,dev,test}.json和mappings.json。
+输出与本脚本同目录的CMDD_{train,dev,test}.json和mappings.json。
 
 CMDD每个文件存一段对话，形如 {"data-split", "example-id",
 "dialogue-content": [{speaker, sentence, label, normalized, type}]}；这里按
@@ -250,11 +250,11 @@ def write_json(payload, path, indent=4):
 def main():
     splits, dropped, tally = read_release()
     for split, records in splits.items():
-        write_json(records, os.path.join(HERE, f"IMCS-CMDD_{split}.json"))
+        write_json(records, os.path.join(HERE, f"CMDD_{split}.json"))
         utterances = sum(len(record["dialogue"]) for record in records.values())
         mentions = sum(len(turn["symptom_norm"]) for record in records.values() for turn in record["dialogue"])
         labelled = sum(bool(turn["symptom_norm"]) for record in records.values() for turn in record["dialogue"])
-        print(f"IMCS-CMDD_{split}.json: {len(records)} dialogues, {utterances} utterances, "
+        print(f"CMDD_{split}.json: {len(records)} dialogues, {utterances} utterances, "
               f"{mentions} mentions, {labelled} utterances with gold")
     mappings = build_mappings(splits)
     write_json(mappings, os.path.join(HERE, "mappings.json"), indent=None)

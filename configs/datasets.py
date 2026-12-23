@@ -57,7 +57,7 @@ DATASETS = {
     "cmdd": DatasetSpec(
         dataset_id="cmdd",
         raw_dir=os.path.join(DATA_DIR, "raw_cmdd"),
-        prefix="IMCS-CMDD_",
+        prefix="CMDD_",
         prompt_label="CMDD",
         corpus_name="sym_norm_cmdd",
         sr_prefix="CMDD-SR",
