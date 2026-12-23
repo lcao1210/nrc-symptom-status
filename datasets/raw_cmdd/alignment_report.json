@@ -1,0 +1,9 @@
+{
+  "sentences": 86905,
+  "span_alignment": {
+    "kept": 86884,
+    "merged": 12,
+    "degraded": 9
+  },
+  "residual_mismatches": []
+}

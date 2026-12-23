@@ -1,0 +1,61 @@
+### 模型：把model_name_or_path改成你本机的Qwen2.5-3B-Instruct目录
+model_name_or_path: /path/to/Qwen2.5-3B-Instruct
+trust_remote_code: true
+quantization_method: bnb
+quantization_bit: 4
+quantization_type: nf4
+double_quantization: true
+# LLaMA-Factory默认在此启用liger kernel；sm_75级GPU上会崩溃，需关闭。
+enable_liger_kernel: true
+
+### 方法
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 4
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target: all
+
+### 数据集：把JSONL登记进LLaMA-Factory的data/dataset_info.json（见dataset_info.snippet.json）
+dataset: cmdd_sft_train
+eval_dataset: cmdd_sft_validation
+dataset_dir: data
+template: qwen
+packing: false
+preprocessing_num_workers: 8
+dataloader_num_workers: 2
+# CMDD词表前缀只有160项，3072 token下prompt不会被截断。
+cutoff_len: 3072
+
+### 输出
+output_dir: outputs/qwen2.5-3b-imcs-cmdd-qlora
+logging_steps: 5
+save_strategy: epoch
+save_total_limit: 3
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: none
+
+### 训练
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 6
+learning_rate: 5.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+fp16: true
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+ddp_find_unused_parameters: false
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+ddp_timeout: 180000000
+
+### 评测
+eval_strategy: epoch
+per_device_eval_batch_size: 1
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false

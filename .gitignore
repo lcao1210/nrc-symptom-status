@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+configs/experiment.env
+runs/
+models_local/
+outputs/
+analysis/*.json
+analysis/figure/
+analysis/*.csv
+*.log
+.DS_Store

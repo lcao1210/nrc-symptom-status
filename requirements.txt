@@ -1,0 +1,23 @@
+numpy==1.26.4
+torch==2.1.0+cu121
+transformers==4.41.0
+tokenizers==0.19.1
+scikit-learn==1.5.0
+scipy==1.12.0
+faiss-cpu==1.7.3
+rank-bm25==0.2.2
+pydantic==2.8.2
+pydantic_core==2.20.1
+requests==2.32.4
+json-repair==0.52.4
+tqdm==4.67.1
+huggingface_hub==0.31.2
+safetensors==0.5.3
+FlagEmbedding==1.2.11
+sentence-transformers==4.1.0
+python-dotenv==1.1.1
+matplotlib==3.10.9
+pytorch-crf==0.7.2
+# 仅finetune/需要（LLaMA-Factory安装时也会带上）：
+bitsandbytes
+peft==0.10.0

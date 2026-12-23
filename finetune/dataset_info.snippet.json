@@ -1,0 +1,38 @@
+{
+  "imcs_v2_sft_train": {
+    "file_name": "imcs_v2_sft/train.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"},
+    "tags": {"role_tag": "from", "content_tag": "value", "user_tag": "human", "assistant_tag": "gpt", "system_tag": "system"}
+  },
+  "imcs_v2_sft_validation": {
+    "file_name": "imcs_v2_sft/validation.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"},
+    "tags": {"role_tag": "from", "content_tag": "value", "user_tag": "human", "assistant_tag": "gpt", "system_tag": "system"}
+  },
+  "imcs_v2_sft_test": {
+    "file_name": "imcs_v2_sft/test.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"},
+    "tags": {"role_tag": "from", "content_tag": "value", "user_tag": "human", "assistant_tag": "gpt", "system_tag": "system"}
+  },
+  "cmdd_sft_train": {
+    "file_name": "cmdd_sft/train.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"},
+    "tags": {"role_tag": "from", "content_tag": "value", "user_tag": "human", "assistant_tag": "gpt", "system_tag": "system"}
+  },
+  "cmdd_sft_validation": {
+    "file_name": "cmdd_sft/validation.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"},
+    "tags": {"role_tag": "from", "content_tag": "value", "user_tag": "human", "assistant_tag": "gpt", "system_tag": "system"}
+  },
+  "cmdd_sft_test": {
+    "file_name": "cmdd_sft/test.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"},
+    "tags": {"role_tag": "from", "content_tag": "value", "user_tag": "human", "assistant_tag": "gpt", "system_tag": "system"}
+  }
+}
