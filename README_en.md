@@ -3,10 +3,10 @@ English | [中文](README.md)
 # NRC: Null Rejection Competition for symptom status extraction in Chinese clinical dialogues
 
 Symptom status extraction asks, for every controlled-vocabulary symptom in a
-clinical dialogue, whether it is absent (0), present (1), or reported in a
-past/denied context (2) — without assuming the symptom is explicitly
-mentioned. This repository implements a three-stage pipeline whose final
-stage is the **NRC decoder**: each detected span must beat an explicit
+clinical dialogue, whether it is absent (0), present (1), or of a status that
+cannot be determined from the context (2), without assuming the symptom is
+explicitly mentioned. This repository implements a three-stage pipeline whose
+final stage is the **NRC decoder**: each detected span must beat an explicit
 "no symptom" (null) option before it is emitted.
 
 ## The method
@@ -19,17 +19,16 @@ The pipeline processes each utterance in three stages:
    or a BGE dense index) and reranked by a BGE cross-encoder; the best
    candidate carries a confidence s.
 3. **Status classification** — a context-window BERT classifier over the
-   utterance plus neighboring turns yields a 3-class posterior p for the
-   argmax status.
+   utterance plus the turns on either side (default: a 7-turn window) yields a
+   3-class posterior p for the argmax status.
 
 The NRC decoder replaces the usual "keep every detected mention" rule. For
 each span, the best candidate's log-score sum `log r + log s + log p`
 competes with the null option `log(1 - r)`; the candidate is rejected when
 the null option wins. Because the per-stage layers are independent, beam
 width 1 is exact ([pipeline/nrc.py](pipeline/nrc.py)). At dialogue level,
-mentions of the same symptom are aggregated (default: max confidence over a
-7-turn context window) and an emission gate keeps a symptom only when its
-confidence exceeds tau = 0.5.
+mentions of the same symptom are aggregated (default: max confidence) and an
+emission gate keeps a symptom only when its confidence exceeds tau = 0.5.
 
 | Quantity | Definition | Code |
 |---|---|---|
@@ -113,9 +112,11 @@ aggregation with outlier audit and bootstrap CIs is in
 
 ## Notes
 
-- The emission gate tau (0.5), the 7-turn context window and max-confidence
-  aggregation are the defaults everywhere; `analysis/tau_sweep.py` reports
-  sensitivity to tau, and the wide-window study is documented in
+- The emission gate tau (0.5) is fixed everywhere; the 7-turn context window
+  and max-confidence aggregation are the defaults for the decoding
+  comparison, while the main experiment selects the context window (1/3/5/7
+  turns) and the aggregation rule on internal validation. `analysis/tau_sweep.py`
+  reports sensitivity to tau, and the wide-window study is documented in
   `scripts/README.md`.
 - Candidate caches for the offline analyses are produced once per seed by
   `experiments/run_nrc_ablation.py` (`--splits internal_val,official_dev`).
